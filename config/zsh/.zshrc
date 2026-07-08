@@ -8,6 +8,28 @@ ZINIT[ZCOMPDUMP_PATH]="$XDG_STATE_HOME/zcompdump"
 source "${ZINIT[HOME_DIR]}/bin/zinit.zsh"
 
 # ---------------------------------------------------------
+# history
+# 既定では HISTFILE 未設定・SAVEHIST=0 のため履歴が永続化されず、
+# 新しいターミナルで Ctrl+R(zeno-history-selection)の履歴が消える。
+# 履歴をファイルへ保存し、複数ターミナル間で共有・重複排除する。
+# ---------------------------------------------------------
+
+export HISTFILE="$XDG_STATE_HOME/zsh/history"
+export HISTSIZE=100000
+export SAVEHIST=100000
+
+# HISTFILE の保存先ディレクトリが無いと保存に失敗するため用意する
+[[ -d "${HISTFILE:h}" ]] || mkdir -p "${HISTFILE:h}"
+
+setopt SHARE_HISTORY        # 並行セッション間で履歴を即時共有し、重複の蓄積を防ぐ
+setopt EXTENDED_HISTORY     # タイムスタンプ付きで保存する
+setopt HIST_IGNORE_ALL_DUPS # 重複コマンドは古い方を消して最新のみ残す
+setopt HIST_SAVE_NO_DUPS    # 履歴ファイルへ書き出す際に重複を排除する
+setopt HIST_FIND_NO_DUPS    # 履歴検索時に重複を表示しない
+setopt HIST_IGNORE_SPACE    # 先頭が空白のコマンドは履歴に残さない
+setopt HIST_REDUCE_BLANKS   # 余分な空白を詰めて保存する
+
+# ---------------------------------------------------------
 # path
 # ---------------------------------------------------------
 
