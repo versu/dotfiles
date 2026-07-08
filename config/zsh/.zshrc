@@ -14,15 +14,16 @@ source "${ZINIT[HOME_DIR]}/bin/zinit.zsh"
 # Claude Code
 export PATH="$HOME/.local/bin:$PATH"
 
+# mise 管理ツール(fzf 等)を activate 前でも解決できるよう shims を先頭に追加
+export PATH="$XDG_DATA_HOME/mise/shims:$PATH"
+
 # ---------------------------------------------------------
 # zinit plugins
 # ---------------------------------------------------------
 
-zinit wait lucid blockf light-mode for \
+zinit lucid blockf light-mode for \
   atload'async_init' mafredri/zsh-async \
-  zsh-users/zsh-autosuggestions \
-  zsh-users/zsh-completions \
-  zdharma-continuum/fast-syntax-highlighting
+  zsh-users/zsh-completions
 
 # ---------------------------------------------------------
 # fzf
@@ -44,9 +45,13 @@ __zeno_atload() {
 }
 
 export ZENO_HOME="$XDG_CONFIG_HOME/zeno"
-zinit wait lucid light-mode for \
+zinit lucid light-mode for \
   atload'__zeno_atload' \
   @'yuki-yano/zeno.zsh'
+
+# zeno サーバを事前起動し、初回操作時の deno 前景フォールバック(端末描画破壊)を回避する。
+# サーバ未起動だと Space(auto-snippet)/Tab/Ctrl-R が deno を前景実行して初回だけ表示が壊れる。
+(( $+functions[zeno-start-server] )) && zeno-start-server
 
 export FZF_DEFAULT_OPTS='--reverse'
 
@@ -201,6 +206,18 @@ zle_highlight=('paste:none')
 # mise
 # ---------------------------------------------------------
 eval "$(mise activate zsh)"
+
+# ---------------------------------------------------------
+# 表示に関わる ZLE プラグインは初回プロンプト描画前に同期ロードする。
+# turbo(wait) で初回プロンプト後にロードすると、ロード毎に zle reset-prompt が
+# 走り、実端末(VS Code / Windows Terminal 等)で初回プロンプトが空欄になる問題を防ぐ。
+# 先に定義した key-* ウィジェット / ZSH_AUTOSUGGEST_ACCEPT_WIDGETS を wrap するため、
+# キーバインド定義より後(ここ)でロードする必要がある。
+# fast-syntax-highlighting は最後にロードする。
+# ---------------------------------------------------------
+zinit light-mode for \
+  zsh-users/zsh-autosuggestions \
+  zdharma-continuum/fast-syntax-highlighting
 
 
 # # bun completions
