@@ -11,6 +11,10 @@ ghq = "latest"
 "java" = "latest"
 uv = "latest"
 python = "latest"
+"aqua:openclaw/gogcli" = "latest"
+gcloud = "latest"
+# ブラウザ本体(Chrome)の導入は scripts/setup-playwright.sh で行う
+"npm:playwright" = "latest"
 
 [settings]
 idiomatic_version_file_enable_tools = ["dotnet"]
