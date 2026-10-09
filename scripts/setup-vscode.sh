@@ -13,6 +13,8 @@ code --install-extension christian-kohler.path-intellisense
 code --install-extension takumii.markdowntable
 # markdown preview enhanced
 code --install-extension shd101wyy.markdown-preview-enhanced
+# office viewer(wysiwyg markdown editor, office document viewer)
+code --install-extension cweijan.vscode-office
  
 ### Python ##
 # code --install-extension ms-python.python
