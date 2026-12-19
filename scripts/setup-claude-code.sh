@@ -47,4 +47,7 @@ fi
 # Executor へのサインインは CLI から行えないため、手順を案内する
 echo_info "Executor に未サインインの場合は、Claude Code で /mcp → executor → Authenticate を実行してください"
 
+# ユーザー単位のスキルの導入
+/bin/bash "$CUR_DIR/setup-skills.sh"
+
 echo_success "セットアップが完了しました！"
